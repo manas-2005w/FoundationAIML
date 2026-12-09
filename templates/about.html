@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}About the Project{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>About the project</h1>
+    <p>Academic case study 33 — Concrete compressive strength prediction for infrastructure projects.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container about-prose">
+    <h2>Problem statement</h2>
+    <p>Construction teams traditionally wait 28 days for laboratory testing before compressive strength is known. This project builds a supervised regression system that estimates strength from mix composition and curing age, compares linear and non-linear algorithms, and states clearly when a laboratory test is still required.</p>
+
+    <h2>Objectives</h2>
+    <ul>
+      <li>Analyse the official UCI Concrete Compressive Strength dataset (Yeh, 1998).</li>
+      <li>Identify variables associated with strength, including water–cement ratio.</li>
+      <li>Implement linear regression with gradient descent from scratch and with scikit-learn.</li>
+      <li>Train polynomial regression, random forest, XGBoost and a Keras neural network.</li>
+      <li>Evaluate RMSE, MAE and R² on a held-out test set and inspect learning curves.</li>
+      <li>Document structural-safety limitations for site engineers.</li>
+      <li>Serve real model predictions through a Flask web application.</li>
+    </ul>
+
+    <h2>Dataset</h2>
+    <p>1,030 multivariate observations, eight quantitative inputs (cement, blast-furnace slag, fly ash, water, superplasticizer, coarse aggregate, fine aggregate, age) and compressive strength in MPa. Missing values: none. Source: UCI repository dataset 165, also stored in this repository as <code>Concrete_Data.xls</code>.</p>
+
+    <h2>Technology stack</h2>
+    <p>Python, NumPy, Pandas, scikit-learn, XGBoost, TensorFlow/Keras, Matplotlib, Seaborn, Joblib, Flask, Bootstrap 5, Chart.js, Jupyter notebooks.</p>
+
+    <h2>Machine learning workflow</h2>
+    <ol>
+      <li>Load and validate the official spreadsheet; write a processed CSV.</li>
+      <li>Report duplicates; drop exact duplicates for modelling while retaining the raw file.</li>
+      <li>Exploratory analysis, IQR outlier inspection (water and superplasticizer are not auto-deleted).</li>
+      <li>Feature engineering study: water–cement ratio and curing-age groups versus the original eight features, using linear regression only.</li>
+      <li>Train/test split 80/20, <code>random_state=42</code>, scaling fitted on training data only.</li>
+      <li>Train all specified models; persist pipelines and metadata.</li>
+      <li>Serve predictions without retraining.</li>
+    </ol>
+
+    <h2>Feature engineering</h2>
+    <p>Water–cement ratio is a classical driver of porosity and strength (Abrams’ law). Age groups capture the non-linear gain of strength during early, standard, extended and long-term curing. The linear-regression experiment tests whether these features improve RMSE/MAE/R²; they are not assumed to help.</p>
+
+    <h2>Algorithm notes</h2>
+    <ul>
+      <li><strong>Gradient descent linear regression</strong> — NumPy implementation of hypothesis, MSE cost, gradients, and iterative weight/bias updates with a learning-rate sweep.</li>
+      <li><strong>Polynomial regression</strong> — PolynomialFeatures (degree 2 and 3) inside a scikit-learn pipeline with StandardScaler.</li>
+      <li><strong>Random forest</strong> — bagged trees; hyperparameters tuned with randomized search.</li>
+      <li><strong>XGBoost</strong> — sequential residual fitting with shrinkage and subsampling.</li>
+      <li><strong>Neural network</strong> — 64–32–16 ReLU hidden layers, linear output, Adam, MSE, MAE, early stopping.</li>
+    </ul>
+
+    <h2>Safety limitations</h2>
+    <p>Overpredicting strength is potentially dangerous because a mix may be treated as adequate when it is not. A low RMSE is an average of historical test errors; it is not a guarantee for the next pour, for unusual mixes, or for field-cured conditions. Predictions support preliminary planning within the training distribution and under engineering oversight. They are not equivalent to laboratory testing and must not be used for structural acceptance.</p>
+    <p>See <code>reports/site_engineer_brief.md</code> for operational WHEN TO TRUST / WHEN TO WAIT guidance.</p>
+  </div>
+</section>
+{% endblock %}

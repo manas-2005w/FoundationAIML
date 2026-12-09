@@ -1,0 +1,40 @@
+model,train_size,train_rmse,cv_rmse,diagnosis
+linear_regression,80,9.815785586145486,11.05655930011623,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,183,9.8895187236099,10.7078438293018,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,287,10.023793829545557,10.458696414587251,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,390,10.128541175191987,10.342487856522892,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,493,10.170272992383406,10.31310293188295,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,597,10.101629174118857,10.31657574814155,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,700,10.159306766732842,10.351536233243225,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+linear_regression,804,10.230191656657599,10.335626702909233,Capacity-limited / underfitting: both training and CV error remain high and similar. Additional data is unlikely to help as much as a more flexible model.
+polynomial_degree_2,80,4.285227823104524,16.732986606891888,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,183,6.295533792466525,9.673449314641667,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,287,6.635436564936697,8.48284200536489,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,390,6.861910049277235,8.266461762604127,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,493,6.91359557390056,8.079299560833203,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,597,6.898659113227595,7.9634791968656105,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,700,7.066269217582599,7.800151467715038,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+polynomial_degree_2,804,7.151816479152235,7.698516908143503,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+random_forest,80,3.4940180673712833,8.598105214596917,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,183,2.754876120095711,7.46364076667046,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,287,2.552879585903006,6.491306582619181,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,390,2.377223504942189,6.128125273477934,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,493,2.256223735063738,5.730495653391965,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,597,2.077792618891029,5.518912229174751,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,700,2.0550701799732582,5.129822523259154,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+random_forest,804,1.960777926475275,4.855961493162264,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,80,0.20198674552062998,7.707718861891712,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,183,0.7211881773662169,6.681832710578678,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,287,1.191227829478884,5.573602063453647,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,390,1.5022888728870327,5.143647976325517,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,493,1.7005233824915684,4.837888377065757,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,597,1.7971683884904806,4.68976880864321,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,700,1.9485497890177634,4.280576214802379,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+xgboost,804,2.006934703513713,4.099253909559275,Data-limited: CV error is still declining as sample size grows. More labelled mixes would likely improve generalization.
+neural_network,80,5.9818225899064155,11.044265437146302,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,201,5.502745490338114,6.704419457865891,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,321,6.338421133906895,7.192793920422742,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,442,5.245875626354732,6.987536039499832,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,562,5.9914086838441785,6.09360148005167,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,683,7.784750045043201,8.170456608941995,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.
+neural_network,804,6.460808045017455,6.4769910339781465,Mixed pattern: inspect the plotted curves. The model may be partially capacity-limited with a remaining generalization gap.

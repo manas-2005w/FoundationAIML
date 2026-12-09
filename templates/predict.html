@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Predict Strength{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Concrete mix prediction</h1>
+    <p>Submit mix proportions to a trained model. The browser never invents a strength value.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <form id="predict-form" class="card-surface p-4" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="cement">Cement (kg/m³)</label>
+          <input class="form-control" id="cement" name="cement" type="number" step="any" required placeholder="e.g. 540">
+          <div class="form-text">Primary binder. Typical range in this dataset is about 102–540 kg/m³.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="slag">Blast furnace slag (kg/m³)</label>
+          <input class="form-control" id="slag" name="slag" type="number" step="any" required placeholder="e.g. 0">
+          <div class="form-text">Supplementary cementitious material. Zero means the mix uses no slag.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="fly_ash">Fly ash (kg/m³)</label>
+          <input class="form-control" id="fly_ash" name="fly_ash" type="number" step="any" required placeholder="e.g. 0">
+          <div class="form-text">Pozzolanic replacement. Many ordinary mixes in the data have none.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="water">Water (kg/m³)</label>
+          <input class="form-control" id="water" name="water" type="number" step="any" required placeholder="e.g. 162">
+          <div class="form-text">Free mixing water. Strongly linked to the water–cement ratio.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="superplasticizer">Superplasticizer (kg/m³)</label>
+          <input class="form-control" id="superplasticizer" name="superplasticizer" type="number" step="any" required placeholder="e.g. 2.5">
+          <div class="form-text">High-range water reducer. Outliers often correspond to high-performance mixes.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="coarse_aggregate">Coarse aggregate (kg/m³)</label>
+          <input class="form-control" id="coarse_aggregate" name="coarse_aggregate" type="number" step="any" required placeholder="e.g. 1040">
+          <div class="form-text">Gravel or crushed stone fraction of the mix.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="fine_aggregate">Fine aggregate (kg/m³)</label>
+          <input class="form-control" id="fine_aggregate" name="fine_aggregate" type="number" step="any" required placeholder="e.g. 676">
+          <div class="form-text">Sand fraction of the mix.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="age">Age (days)</label>
+          <input class="form-control" id="age" name="age" type="number" step="1" min="1" required placeholder="e.g. 28">
+          <div class="form-text">Curing age when strength was measured. 28 days is the conventional test age.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="model">Model</label>
+          <select class="form-select" id="model" name="model"></select>
+          <div class="form-text">Defaults to the best held-out test RMSE unless you choose another model.</div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" id="btn-predict">Predict Strength</button>
+        <button type="button" class="btn btn-outline-secondary" id="btn-reset">Reset</button>
+        <button type="button" class="btn btn-outline-primary" id="btn-sample">Load sample mix</button>
+      </div>
+      <div id="form-error" class="alert alert-danger mt-3 d-none"></div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

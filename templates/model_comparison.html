@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Model Comparison{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Model comparison</h1>
+    <p id="eval-split">Metrics are computed from actual held-out test predictions.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="alert-safety mb-4" id="best-banner"></div>
+    <div class="table-responsive card-surface p-3">
+      <table class="table" id="metrics-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>RMSE (MPa)</th>
+            <th>MAE (MPa)</th>
+            <th>R²</th>
+            <th>Loaded</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-4"><div class="card-surface p-3"><h2 class="chart-title">RMSE</h2><canvas id="cmp-rmse"></canvas></div></div>
+      <div class="col-lg-4"><div class="card-surface p-3"><h2 class="chart-title">MAE</h2><canvas id="cmp-mae"></canvas></div></div>
+      <div class="col-lg-4"><div class="card-surface p-3"><h2 class="chart-title">R²</h2><canvas id="cmp-r2"></canvas></div></div>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6">
+        <div class="card-surface p-4 h-100">
+          <h2 class="h5">Linear regression</h2>
+          <p>Fits a hyperplane: strength as a weighted sum of mix ingredients and age. The from-scratch gradient-descent version updates weights by following the slope of mean squared error. Scikit-learn solves the same least-squares problem in closed form (or via a numerically stable solver).</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-surface p-4 h-100">
+          <h2 class="h5">Polynomial regression</h2>
+          <p>Degree-2 and degree-3 features expand the original inputs with squares, cubes and interactions. Ordinary linear regression then fits those expanded columns, which lets a linear solver capture curved mix–strength relationships. Higher degree increases overfitting risk.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-surface p-4 h-100">
+          <h2 class="h5">Random forest</h2>
+          <p>Many decision trees are grown on bootstrap samples. Each tree partitions the mix space; the forest average reduces variance. Feature importance reflects how often a variable reduces error across trees.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-surface p-4 h-100">
+          <h2 class="h5">XGBoost</h2>
+          <p>Boosting adds trees sequentially. Each new tree is trained to correct the residual errors of the current ensemble, with shrinkage (learning rate) and column/row subsampling to limit overfitting.</p>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="card-surface p-4">
+          <h2 class="h5">Neural network</h2>
+          <p>A small feed-forward network maps eight scaled inputs through three ReLU hidden layers (64, 32, 16 neurons) to a linear output. Weights are learned with Adam by minimising mean squared error, with early stopping on a validation split. It can represent non-linear interactions, but it is still interpolating laboratory history—not a physics engine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => loadModelComparison());
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Analytics dashboard</h1>
+    <p>Figures are computed from the official UCI dataset and held-out test predictions of the trained models.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div id="kpi-row" class="row g-3"></div>
+    <p class="split-note mt-3" id="split-note"></p>
+    <div class="row g-4 mt-1">
+      <div class="col-lg-6"><div class="card-surface p-3"><h2 class="chart-title">Strength distribution</h2><canvas id="chart-strength"></canvas></div></div>
+      <div class="col-lg-6"><div class="card-surface p-3"><h2 class="chart-title">Model performance (test RMSE)</h2><canvas id="chart-models"></canvas></div></div>
+      <div class="col-lg-6"><div class="card-surface p-3"><h2 class="chart-title">Feature importance (Random Forest)</h2><canvas id="chart-importance"></canvas></div></div>
+      <div class="col-lg-6"><div class="card-surface p-3"><h2 class="chart-title">Actual versus predicted (best model)</h2><canvas id="chart-avp"></canvas></div></div>
+      <div class="col-lg-6"><div class="card-surface p-3"><h2 class="chart-title">Residual distribution</h2><canvas id="chart-resid"></canvas></div></div>
+      <div class="col-lg-6"><div class="card-surface p-3 chart-scroll"><h2 class="chart-title">Feature correlation heatmap</h2><div id="heatmap"></div></div></div>
+    </div>
+    <div class="card-surface p-4 mt-4" id="dataset-overview"></div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => loadDashboard());
+</script>
+{% endblock %}

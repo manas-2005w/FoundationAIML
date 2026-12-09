@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Predict Concrete Strength{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">Infrastructure planning · Mix analytics</p>
+        <h1>Predict Concrete Strength. Make Smarter Construction Decisions.</h1>
+        <p class="lead-copy">An intelligent machine learning system that estimates concrete compressive strength using mix composition and curing age.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-primary btn-lg" href="/predict">Predict Strength</a>
+          <a class="btn btn-outline-light btn-lg" href="/dashboard">Explore Analytics</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-visual card-surface p-3">
+          <img src="{{ url_for('static', filename='images/hero.svg') }}" alt="Schematic of a concrete mix and compressive test cylinder" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card-surface h-100 p-4">
+          <h2 class="h5">The planning delay</h2>
+          <p>A construction team typically waits 28 days for laboratory cylinders before compressive strength is confirmed. That wait slows mix screening and early project planning.</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card-surface h-100 p-4">
+          <h2 class="h5">What this system does</h2>
+          <p>It learns from 1,030 official UCI laboratory records and estimates strength from cement, supplementary materials, water, aggregates, admixture and age.</p>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card-surface h-100 p-4">
+          <h2 class="h5">What it does not do</h2>
+          <p>It does not replace 28-day tests, structural acceptance, or code compliance. Predictions are planning estimates only.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">How it works</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="step"><span>1</span><h3>Enter the mix</h3><p>Provide eight laboratory-style inputs in kg/m³ and curing age in days.</p></div>
+      </div>
+      <div class="col-md-3">
+        <div class="step"><span>2</span><h3>Validate</h3><p>The API rejects missing or non-numeric values and flags out-of-range mixes.</p></div>
+      </div>
+      <div class="col-md-3">
+        <div class="step"><span>3</span><h3>Score a trained model</h3><p>A saved pipeline applies the same scaling used at training time.</p></div>
+      </div>
+      <div class="col-md-3">
+        <div class="step"><span>4</span><h3>Review with caution</h3><p>Compare the estimate with historical strength and model error metrics.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <h2 class="section-title">Input features</h2>
+        <ul class="feature-list">
+          <li>Cement (kg/m³)</li>
+          <li>Blast furnace slag (kg/m³)</li>
+          <li>Fly ash (kg/m³)</li>
+          <li>Water (kg/m³)</li>
+          <li>Superplasticizer (kg/m³)</li>
+          <li>Coarse aggregate (kg/m³)</li>
+          <li>Fine aggregate (kg/m³)</li>
+          <li>Age (days)</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title">Models compared</h2>
+        <p>Linear regression (gradient descent and scikit-learn), polynomial regression, random forest, XGBoost and a Keras neural network are trained on the same held-out split. The dashboard reports the actual winner by test RMSE.</p>
+        <div class="alert-safety mt-3">
+          <strong>Safety disclaimer.</strong> Overpredicting strength can be dangerous if the estimate is treated as a test result. Laboratory testing remains necessary for structural acceptance, load-bearing decisions and any safety-critical work.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+.kpi {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e5eaf0;
+  box-shadow: 0 8px 22px rgba(15, 28, 46, 0.06);
+}
+.kpi .label { color: #5b6b7c; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.kpi .value { font-size: 1.35rem; font-weight: 700; color: #0f1c2e; }
+.chart-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+.heatmap-grid {
+  display: grid;
+  gap: 2px;
+  font-size: 0.68rem;
+}
+.heat-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border-radius: 3px;
+  color: #0f1c2e;
+}
+.chart-scroll { overflow-x: auto; }
