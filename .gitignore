@@ -12,8 +12,4 @@ outputs/visualizations/*.png
 !outputs/visualizations/.gitkeep
 data/processed/*.csv
 !data/processed/.gitkeep
-models/*.pkl
-models/*.keras
-models/*.h5
-models/model_metadata.json
 !models/.gitkeep

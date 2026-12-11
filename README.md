@@ -49,6 +49,12 @@ pip install -r requirements.txt
 export PYTHONPATH="$PWD"
 ```
 
+For local model training and notebook work, install the full development stack instead:
+
+```bash
+pip install -r requirements-training.txt
+```
+
 If TensorFlow has no wheel for your Python version, create the virtual environment with Python 3.11 or 3.12.
 
 ## Running the notebooks
