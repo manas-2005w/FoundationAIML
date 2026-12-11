@@ -15,12 +15,20 @@ async function populateModels() {
   const payload = await fetch("/api/models").then((r) => r.json());
   const models = payload.models || {};
   select.innerHTML = "";
-  Object.entries(models).forEach(([key, info]) => {
-    if (info.loaded === false) return;
+  const entries = Object.entries(models);
+  const loadedEntries = entries.filter(([, info]) => info.loaded !== false);
+  const preferredKey =
+    payload.best_model_key && models[payload.best_model_key]?.loaded !== false
+      ? payload.best_model_key
+      : loadedEntries.find(([key]) => key === "random_forest")?.[0] || loadedEntries[0]?.[0];
+  entries.forEach(([key, info]) => {
     const opt = document.createElement("option");
     opt.value = key;
-    opt.textContent = info.display_name || key;
-    if (key === payload.best_model_key) opt.selected = true;
+    opt.textContent = info.loaded === false
+      ? `${info.display_name || key} (unavailable on this deployment)`
+      : info.display_name || key;
+    opt.disabled = info.loaded === false;
+    if (key === preferredKey) opt.selected = true;
     select.appendChild(opt);
   });
 }
